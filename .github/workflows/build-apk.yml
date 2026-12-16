@@ -24,10 +24,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Biên dịch file APK
+        working-directory: CanonTetherPro
         run: gradle assembleDebug
 
       - name: Xuất file APK để tải về
         uses: actions/upload-artifact@v4
         with:
           name: CanonTetherPro-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: CanonTetherPro/app/build/outputs/apk/debug/app-debug.apk
