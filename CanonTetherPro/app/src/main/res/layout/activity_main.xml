@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:orientation="vertical">
+
+    <!-- Thanh trạng thái & hành động nhanh -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Chờ kết nối Canon 600D..."
+            android:textColor="#E0E0E0"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnTestPhoto"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:paddingHorizontal="8dp"
+            android:text="Ảnh mẫu"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnExport"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:paddingHorizontal="12dp"
+            android:text="Lưu ảnh"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Khung hiển thị ảnh chạy GPU OpenGL ES -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glPhotoView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Hàng Preset & Nút thêm LUT .cube -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1A1A1A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/presetContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/btnSavePreset"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
+            android:text="+ Preset"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnImportCube"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:paddingHorizontal="8dp"
+            android:text="+ .CUBE"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Bảng 8 thanh trượt chỉnh thông số (cuộn dọc gọn gàng) -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="#161616"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="CHỈNH SỬA GPU (REAL-TIME)"
+                    android:textColor="#9E9E9E"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/btnReset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="Đặt lại"
+                    android:textColor="#64B5F6"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 1. Exposure -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Exposure (Phơi sáng)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekExposure" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 2. Contrast -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Contrast (Tương phản)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 3. Highlights -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Highlights (Vùng sáng)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekHighlights" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 4. Shadows -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shadows (Vùng tối)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekShadows" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 5. Clarity -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Clarity (Độ khối / Chi tiết)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekClarity" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 6. Saturation -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saturation (Độ bão hòa màu)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekSaturation" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 7. Temperature -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Temperature (Nhiệt độ màu)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekTemp" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+
+            <!-- 8. Tint -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tint (Ám xanh / hồng)" android:textColor="#CCCCCC" android:textSize="12sp" />
+            <SeekBar android:id="@+id/seekTint" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="50" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
